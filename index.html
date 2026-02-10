@@ -2,81 +2,103 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Valentine Proposal</title>
+<title>Special Proposal 💘</title>
 
 <style>
 body {
+  margin:0;
   font-family: Arial;
-  background: linear-gradient(135deg,#ff4e8a,#ff9ecb);
-  height: 100vh;
+  background: linear-gradient(135deg,#ff2e63,#ff8fab);
+  height:100vh;
   display:flex;
   justify-content:center;
   align-items:center;
   color:white;
-  text-align:center;
+  overflow:hidden;
 }
 
 .card {
   background: rgba(255,255,255,0.15);
-  padding: 30px;
-  border-radius: 20px;
-  width: 420px;
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+  width:420px;
+  backdrop-filter: blur(10px);
 }
 
-input {
-  padding:10px;
-  width: 90%;
-  margin:10px;
-  border-radius:10px;
-  border:none;
-}
+h1 { margin-bottom:10px; }
+
+p { font-size:18px; }
 
 button {
-  padding:12px 20px;
+  padding:12px 25px;
+  font-size:18px;
   border:none;
-  border-radius:20px;
+  border-radius:30px;
   cursor:pointer;
-  font-size:16px;
+  margin:10px;
+}
+
+.yes {
+  background:white;
+  color:#ff2e63;
+}
+
+.no {
+  background:#222;
+  color:white;
+  position:absolute;
 }
 </style>
 </head>
 
 <body>
 
-<div class="card" id="formBox">
-  <h2>💖 Create Your Proposal</h2>
+<div class="card">
+  <h1>Dear Sneha 💘</h1>
 
-  <input id="myname" placeholder="Your Name">
-  <input id="partner" placeholder="Partner Name">
-  <textarea id="msg" placeholder="Write your love message" style="width:90%;height:100px;border-radius:10px;"></textarea>
+  <p>
+    You are my favorite person, my biggest smile,
+    and my forever choice.
+    Life feels beautiful with you.
+    <br><br>
+    Will you be mine forever?
+  </p>
 
-  <br>
-  <button onclick="create()">Create Proposal ❤️</button>
+  <h2>— Love, Gokul J</h2>
+
+  <button class="yes" onclick="yesWin()">YES 💍</button>
+  <button class="no" id="noBtn">NO 😜</button>
 </div>
-
-
-<div class="card" id="proposal" style="display:none;">
-  <h1>Dear <span id="pname"></span> 💘</h1>
-  <p id="message"></p>
-  <h2>— Love, <span id="yname"></span></h2>
-
-  <button onclick="alert('Yay ❤️')">Yes 💍</button>
-</div>
-
 
 <script>
-function create(){
-  document.getElementById("formBox").style.display="none";
-  document.getElementById("proposal").style.display="block";
+const noBtn = document.getElementById("noBtn");
 
-  document.getElementById("pname").innerText =
-    document.getElementById("partner").value;
+function moveButton() {
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
 
-  document.getElementById("yname").innerText =
-    document.getElementById("myname").value;
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
 
-  document.getElementById("message").innerText =
-    document.getElementById("msg").value;
+function yesWin() {
+  document.body.innerHTML = `
+    <div style="
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      font-size:40px;
+      color:white;
+      background:linear-gradient(135deg,#ff006e,#ffbe0b);
+      text-align:center;">
+      🎉 She Said YES ❤️<br>
+      Best Day Ever 💖
+    </div>
+  `;
 }
 </script>
 
